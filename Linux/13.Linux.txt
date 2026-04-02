@@ -1,0 +1,15 @@
+Linux Network Services
+
+# Install iptables, allow incoming traffic to port 8081 only from the LBR host, and ensure rules persist after reboots.
+
+$ sudo yum install iptables -y {install IPtables service}
+
+# accept request from load balancer and reject from other
+$ sudo iptables -A INPUT -p tcp -s stlb01 --dport 5000 -j ACCEPT
+$ sudo iptables -A INPUT -p tcp --dport 5000 -j DROP
+
+$ sudo /etc/sysconfig/iptables/iptables.init save {save protocals permanent}
+
+$ sudo systemctl enable iptables
+$ sudo systemctl start iptables
+$ sudo iptables -L -n -v {lists all active firewall rules}

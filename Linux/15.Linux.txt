@@ -1,0 +1,17 @@
+# Install and configure Nginx on App Server 3 with a self-signed SSL certificate, custom index.html, and verify via curl.
+
+$ sudo yum install nginx -y
+
+# move certificate and key into secure directory
+$ sudo mv /tmp/nautilus.crt /etc/pki/tls/certs/
+$ sudo mv /tmp/nautilus.key /etc/pki/tls/private/
+
+# add certificate and key to nginx configuration file (/etc/nginx/nginx.conf)
+
+# create welcome page for web page
+$ echo "Welcome!" | sudo tee /usr/share/nginx/html/index.html
+
+# restart the server
+$ sudo nginx -t && sudo systemctl restart nginx
+
+$ curl -Ik https://<hostname>

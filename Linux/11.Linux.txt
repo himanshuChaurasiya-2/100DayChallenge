@@ -1,0 +1,18 @@
+Install and Configure Tomcat Server
+
+# Install Tomcat on App Server 3, configure port 8085, and deploy the ROOT.war file from the jump host.
+
+
+$ scp /tmp/ROOT.war <user>@<host>:/tmp/
+$ ssh <user>@<host>
+
+$ sudo yum install tomcat -y
+$ vi /etc/tomcat/server.xml  {change connector port: 8080 -> 8085}
+
+$ sudo rm -rf /var/lib/tomcat/webapps/*
+$ sudo mv /tmp/ROOT.war /var/lib/tomcat/webapps/
+$ sudo chown tomcat:tomcat /var/lib/tomcat/webapps/ROOT.war
+
+$ sudo systemctl enable tomcat
+$ sudo systemctl start tomcat
+$ curl http://<user>:8085

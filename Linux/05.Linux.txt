@@ -1,0 +1,13 @@
+SElinux Installation and Configuration
+
+# Check current SELinux status
+$ sestatus
+
+# Install SELinux utilities
+$ sudo yum install selinux-policy selinux-policy-targeted policycoreutils
+
+# Open the config file
+$ sudo vi /etc/selinux/config
+
+# Search SELINUX=enforcing and change to SELINUX=disabled
+save File

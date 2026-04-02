@@ -1,0 +1,12 @@
+Install Ansible
+
+# sudo yum update -y
+
+# sudo yum install python3-pip -y
+
+# sudo pip3 install ansible==4.7.0
+
+$ ansible --version
+
+$which ansible
+# /usr/local/bin/ansible (globally installed for all the user)

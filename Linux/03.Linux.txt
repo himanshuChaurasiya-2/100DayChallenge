@@ -1,0 +1,7 @@
+Secure Root SSH Access
+
+$ sudo vi /etc/ssh/sshd_config
+    /PermitRootLogin -> press enter -> press i
+    PermitRootLogin no
+    press esc -> :wq -> enter
+$ sudo systemctl restart sshd

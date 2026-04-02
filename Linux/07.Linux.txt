@@ -1,0 +1,13 @@
+Linux SSH Authentication
+
+# Generate a new RSA Key pair.
+# -t rsa: use the RSA algorithm
+$ssh-keygen -t rsa
+
+# Press ENTER for all prompts (File location and Passphrase).
+
+# Copy the public key to the target user
+$ ssh-cpoy-id <user>@<ip_address_or_hostname>
+
+# attemp to login to the app server as user tony
+$ ssh tony@<ip_address_or_hostname>

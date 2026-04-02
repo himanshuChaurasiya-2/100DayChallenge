@@ -1,0 +1,5 @@
+Temporary User Setup with Expiry
+
+$ sudo useradd -t <time/date> <user>
+$ sudo chage -l <user>
+$ sudo cat /etc/passwd | grep <user>

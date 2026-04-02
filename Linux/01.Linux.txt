@@ -1,0 +1,4 @@
+Linux User Setup with Non-Interactive Shell
+
+$ sudo usedadd -s /sbin/noLogin <username>
+$ sudo cat /etc/passwd | grep <username>

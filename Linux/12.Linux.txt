@@ -1,0 +1,19 @@
+Linux Network Services
+
+# Troubleshoot and fix Apache service on server; it's unreachable on port 6300.
+
+$ sudo systemctl status httpd {Check Service Status}
+
+$ sudo netstat -tunlp | grep 6300 {Verify Listening Port}
+
+$ cat /etc/httpd/conf/httpd.conf {change it to Listen 6300, if not}
+
+$ sudo netstat -tunlp | grep :6300 {Identify Conflicting Processes}
+
+$ sudo systemctl stop <service_name> {stop conflicted service}
+
+$ sudo systemctl disable <service_name> {Resolve the Conflict}
+
+$ sudo systemctl start httpd
+
+$ curl http://server:6300

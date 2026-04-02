@@ -1,0 +1,4 @@
+Script Execution Permissions
+
+$ sudo chmod +rx /etc/filename.sh
+$ sudo ls -l /etc/filename.sh

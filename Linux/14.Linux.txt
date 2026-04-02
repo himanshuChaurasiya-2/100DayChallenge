@@ -1,0 +1,17 @@
+Linux Process Troubleshooting
+
+# Identify the faulty Stratos DC app host, fix the Apache service, and ensure it runs on port 5003 everywhere.
+
+$ sudo systemctl status httpd {check status of apache server}
+
+# shows error port is not free
+$ sudo ss -tulpn | grep :5003
+
+$ sudo systemctl stop <service>
+$ sudo systemctl disable <service>
+
+# check /etc/httpd/conf/httpd.conf List on port 5003
+$ sudo systemctl enable httpd
+$ sudo systemctl start httpd
+
+$ sudo systemctl status httpd {now shows running}

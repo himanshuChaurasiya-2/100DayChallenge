@@ -1,0 +1,10 @@
+Linux Bash Scripting
+
+# Problem Statement-> Create a bash script file.sh on server to zip /abc/ into zipped/, then copy it to another server without using sudo or passwords.
+
+file.sh
+
+#!/bin/bash
+zip -r /zipped/xvz.zip /abc/
+scp /zipped/xvz.zip user@host:/remote_dir/
+echo "Zipped completed and transferred successfully."
